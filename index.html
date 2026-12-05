@@ -1,0 +1,188 @@
+<title>أديم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;700&display=swap">
+<style>
+/* عمود واحد: المعلّم، ثم السبورة، ثم الأزرار */
+:root{--bg:#eef5f1;--fg:#17302a;--card:#fff;--board:#1f5c4a;--chalk:#f6fff9;--accent:#f2a93b;--on:#2b1c00;--ok:#c9efd5;--no:#ffd9cc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--fg:#e8f5ef;--card:#1a2d28;--board:#174739;--ok:#1f6b41;--no:#7a3a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c19;--fg:#e8f5ef;--card:#1a2d28;--board:#174739;--ok:#1f6b41;--no:#7a3a2a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:19px/1.7 Tajawal,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:auto;padding-block:20px;text-align:center}
+h1{font:800 28px/1.4 'Baloo Bhaijaan 2',Tajawal,sans-serif;margin:4px 0 12px}
+.teacher{display:block;margin:auto;width:130px}.talk .mouth{animation:tk .28s infinite alternate}@keyframes tk{from{transform:scaleY(.3)}to{transform:scaleY(1.3)}}.mouth{transform-origin:80px 96px}@media(prefers-reduced-motion:reduce){.talk .mouth{animation:none}}.name{font:800 20px "Baloo Bhaijaan 2",Tajawal,sans-serif;margin:0}
+.board{background:var(--board);color:var(--chalk);border:8px solid #b9854f;border-radius:14px;padding:16px;margin:12px 0;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+bdi{font-family:'Baloo Bhaijaan 2',sans-serif;unicode-bidi:isolate;white-space:nowrap}
+.big{font-size:30px}.huge{font-size:64px;line-height:1.3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+button{font:700 19px Tajawal,sans-serif;border:2px solid transparent;border-radius:14px;padding:10px 22px;background:var(--card);color:var(--fg);cursor:pointer;box-shadow:0 3px 0 #0002}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.main{background:var(--accent);color:var(--on)}
+.face{flex:1;min-width:0;padding:12px 6px;font-size:15px}.face span{display:block;font-size:52px}
+.ok,.ok:disabled{background:var(--ok);opacity:1}.no,.no:disabled{background:var(--no)}
+.hand{display:flex;direction:ltr;justify-content:center;align-items:flex-end;gap:3px;margin:12px 0}
+.hand button{flex:1;min-width:0;max-width:44px;height:90px;padding:0;border-radius:22px 22px 8px 8px;background:#f1c7a0;color:#3a2010}
+.hand button:nth-child(6){margin-left:14px}
+.hand button.down{height:42px;background:var(--accent)}
+.stars{display:inline-block;background:var(--card);border-radius:20px;padding:2px 14px;font-size:16px;margin:4px 0 0}
+.chalk>*{opacity:0;animation:wr .5s forwards}@keyframes wr{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.chalk>*{opacity:1;animation:none}}
+.gift{font-size:80px;background:none;box-shadow:none;animation:bn 1s infinite alternate}@keyframes bn{to{transform:translateY(-8px) rotate(4deg)}}
+.arena{position:relative;height:320px;overflow:hidden;border-radius:14px;background:var(--board);color:var(--chalk);margin:12px 0}
+.fi{position:absolute;top:-70px;width:22%;height:54px;padding:0;font-size:24px;animation:fall linear forwards}@keyframes fall{to{top:330px}}
+.fi.gone{opacity:.2}
+input{font:700 20px Tajawal,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg);width:min(100%,320px);text-align:center}
+.comp[aria-pressed=true]{background:var(--accent);color:var(--on)}.comp{padding:8px 12px;font-size:16px}
+.qr{background:#fff;display:inline-block;padding:8px;border-radius:12px;width:190px;max-width:100%}.qr svg{width:100%;height:auto;display:block}
+.lnk bdi{white-space:normal;overflow-wrap:anywhere;font:14px/1.5 Tajawal,sans-serif}
+.vid{display:inline-block;font:700 19px Tajawal,sans-serif;border-radius:14px;padding:10px 22px;background:var(--card);color:var(--fg);text-decoration:none;box-shadow:0 3px 0 #0002}.vid:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:6px;align-items:center;justify-content:center;margin:4px 0}
+.pads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.pad{background:#2f9e6b;color:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .3s}.pad.now{background:var(--accent);color:var(--on);font-size:34px;transform:scale(1.15)}.pad.seen{background:#1f6b4a}
+.boxes{min-height:60px;font-size:34px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}.bxi{animation:pp .3s}@keyframes pp{from{transform:scale(0)}}
+</style>
+<div dir="rtl" lang="ar"><main>
+<svg id="adeem" class="teacher" viewBox="0 0 160 160" role="img" aria-label="أديم، صديقك الذكي">
+<g stroke="#2b1d14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 160Q30 114 80 114T134 160Z" fill="#ff7a45"/>
+<path d="M80 128l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd23f" stroke-width="2.5"/>
+<circle cx="33" cy="76" r="10" fill="#ffd2a1"/><circle cx="127" cy="76" r="10" fill="#ffd2a1"/>
+<circle cx="80" cy="72" r="46" fill="#ffd2a1"/>
+<path d="M35 64Q30 22 80 22T125 64Q102 42 80 48 58 42 35 64Z" fill="#3a2412"/>
+<path d="M80 22V12" fill="none"/><ellipse cx="66" cy="10" rx="14" ry="5" fill="#35b6ff" transform="rotate(-12 66 10)"/><ellipse cx="94" cy="10" rx="14" ry="5" fill="#ffd23f" transform="rotate(12 94 10)"/><circle cx="80" cy="12" r="5" fill="#ff4b6e"/>
+<ellipse cx="62" cy="72" rx="12" ry="14" fill="#fff"/><ellipse cx="98" cy="72" rx="12" ry="14" fill="#fff"/>
+<circle cx="64" cy="74" r="6.5" fill="#2b1d14" stroke="none"/><circle cx="96" cy="74" r="6.5" fill="#2b1d14" stroke="none"/>
+<circle cx="66" cy="71" r="2.2" fill="#fff" stroke="none"/><circle cx="98" cy="71" r="2.2" fill="#fff" stroke="none"/>
+<path d="M48 52q14-9 26-2M86 50q12-7 26 2" fill="none" stroke-width="5"/>
+<circle cx="45" cy="94" r="7" fill="#ff8fa3" stroke="none" opacity=".7"/><circle cx="115" cy="94" r="7" fill="#ff8fa3" stroke="none" opacity=".7"/>
+<g class="mouth"><path d="M62 92Q80 118 98 92Z" fill="#8b1e3f"/><path d="M70 106Q80 100 90 106Q80 114 70 106Z" fill="#ff8fa3" stroke="none"/></g>
+</g></svg>
+<p class="name">أديم</p>
+<div id="app" aria-live="polite"></div>
+</main></div>
+<script>
+const $=document.getElementById('app'),M=s=>`<bdi dir="ltr">${s}</bdi>`;
+const S={name:'شيهانة',comp:0,stars:0,on:false,path:'',open:{},tk:0};
+const W=['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'];
+const nm=()=>S.name||'يا صديقتي';
+const title=()=>S.stars>=12?'ملكة التسعات 👑':S.stars>=6?'نجمة الجدول 🌟':'متعلمة مجتهدة 📘';
+let AC;
+function tone(seq,type='sine',vol=.18){if(!S.on)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
+const FX={pop:()=>tone([[660,.08]]),good:()=>tone([[523,.12],[659,.12],[784,.2]]),bad:()=>tone([[220,.18],[180,.25]],'sawtooth',.1),page:()=>tone([[400,.06],[500,.06]],'triangle'),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.4]]),bend:()=>tone([[300,.05],[450,.08]],'square',.08),chalk:()=>tone([[1800,.03],[1500,.03]],'square',.04)};
+const lip=v=>document.getElementById('adeem').classList.toggle('talk',v);
+/* صوت بنت: صوت عربي أنثوي إن وُجد، مع رفع النبرة */
+function voice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ar'));return vs.find(v=>/zariyah|hoda|laila|zeina|salma|amira|sana|noura|mariam|female|ليلى|زينة|مريم|زارية/i.test(v.name))||vs.find(v=>!/maged|tarik|naayf|male|majed|hamed|مجيد/i.test(v.name))||vs[0]}
+function speak(t){t=t===undefined?say:t;return new Promise(res=>{try{speechSynthesis.cancel();const v=voice();if(!v){const n=document.getElementById('vn');if(n)n.textContent='لا يوجد صوت عربي في هذا الجهاز. اقرئي الشرح من السبورة.';return setTimeout(res,2500)}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.88;u.pitch=1.75;u.volume=1;u.onstart=()=>lip(1);u.onend=u.onerror=()=>{lip(0);res()};speechSynthesis.speak(u);setTimeout(res,15000)}catch(e){res()}})}
+let say='';
+const praise=()=>speak(['أحسنتِ يا '+S.name,'ممتاز','برافو','رائعة'][Math.floor(Math.random()*4)].replace('يا ','يا ').replace(/يا $/,''));
+let VO=null,AIT=0;
+function playVO(){try{VO=VO||new Audio('adeem-voice.mp3');speechSynthesis.cancel();VO.currentTime=0;VO.onplay=()=>lip(1);VO.onpause=VO.onended=()=>lip(0);VO.play().catch(()=>{})}catch(e){}}
+function show(t,html,speech){if(VO)VO.pause();clearTimeout(AIT);S.tk++;try{speechSynthesis.cancel()}catch(e){}lip(0);say=speech||'';$.innerHTML=`<div class="bar"><span class="stars">⭐ ${S.stars} · ${title()}</span></div><h1>${t}</h1>${html}<div id="vn"></div>`;scrollTo(0,0);if(S.on&&say)setTimeout(()=>speak(),250)}
+function btn(label,fn,cls='main'){const id='b'+Math.random().toString(36).slice(2);setTimeout(()=>{const e=document.getElementById(id);if(e)e.onclick=()=>{FX.pop();fn()}});return `<button id="${id}" class="${cls}">${label}</button>`}
+const listen=()=>btn('🔊 أعيدي الاستماع',()=>speak(),'');
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function chalk(){$.querySelectorAll('.chalk>*').forEach((e,i)=>{e.style.animationDelay=i*.6+'s';setTimeout(FX.chalk,i*600)})}
+/* تقرير المعلمة: محفوظ في هذا الجهاز فقط */
+const KEY='adeem9-report';
+let CAN=false,DB=null,UID=null;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+const save=r=>{try{const a=load();a.push(r);localStorage.setItem(KEY,JSON.stringify(a.slice(-100)))}catch(e){}};
+
+/* الشرح */
+const table=Array.from({length:10},(_,i)=>`<div class="big">${M(`9 × ${i+1} = ${9*(i+1)}`)}</div>`).join('');
+const LESSON=[
+['ما معنى الضرب في 9؟',`<div>معناه أن نجمع العدد 9 عدة مرات</div><div class="big">${M('9 × 3 = 9 + 9 + 9 = 27')}</div><div>أي سبعة وعشرون</div>`,'الضرب في تسعة معناه أن نجمع العدد تسعة عدة مرات. مثلاً: تسعة في ثلاثة تساوي تسعة زائد تسعة زائد تسعة، أي سبعة وعشرين.'],
+['جدول 9',`<div class="grid">${table}</div><div>كل ناتج يزيد 9 عن الذي قبله</div>`,'هذا جدول تسعة. كل ناتج يزيد تسعة عن الذي قبله.'],
+['السر الأول: النمط',`<div class="big">${M('09 , 18 , 27 , 36 , 45')}</div><div>الآحاد تنقص 1، والعشرات تزيد 1</div><div>ومجموع رقمي كل ناتج يساوي 9</div><div class="big">${M('2 + 7 = 9')}</div>`,'في نواتج الجدول، الآحاد تنقص واحداً، والعشرات تزيد واحداً. ومجموع رقمي كل ناتج يساوي تسعة.'],
+['السر الثاني: استعيني بالعشرة',`<div>اضربي في 10، ثم اطرحي العدد نفسه</div><div class="big">${M('9 × 6 = 60 − 6 = 54')}</div>`,'اضربي العدد في عشرة، ثم اطرحي العدد نفسه. تسعة في ستة تساوي ستين ناقص ستة، أي أربعة وخمسين.']];
+const MID=2;
+const VID='<a class="vid" href="https://youtu.be/PmUIrVh0JXw" target="_blank" rel="noopener">▶️ شاهدي الفيديو</a>';
+const BREAK=140.8;
+function lessonVideo(part){const src='main-lesson.mp4'+(part==2?'#t='+BREAK:'');
+show(part==1?'الشرح مع أديم':'نكمل الشرح مع أديم',`<div class="card"><video id="lv" controls playsinline preload="metadata" poster="main-poster.jpg" src="${src}" style="width:100%;border-radius:12px"></video></div>${part==1?'<small>في منتصف الشرح ستسألك أديم عن فهمك.</small><div id="hint"></div>':`<div id="hint"></div><div class="row">${btn('أنهيت الشرح',()=>contestIntro())}</div>`}`,'');
+const v=document.getElementById('lv');v.onplay=()=>{try{speechSynthesis.cancel()}catch(e){}};
+if(part==1){let asked=false;v.ontimeupdate=()=>{if(!asked&&v.currentTime>=BREAK){asked=true;v.pause();ask()}}}
+else v.onended=()=>contestIntro();
+const hint=m=>{const h=document.getElementById('hint');if(h)h.innerHTML='<div class="card">'+m+'</div>'};v.addEventListener('error',()=>hint('تعذّر تشغيل الفيديو. إذا فتحتِ الصفحة من داخل الملف المضغوط، فكّي الضغط عن المجلد كاملاً ثم افتحيها من جديد.'));v.play&&v.play().catch(()=>hint('اضغطي زر ▶ على الفيديو لبدء الشرح.'))}
+function lesson(i){if(i<MID)return lessonVideo(1);if(i>=MID)return lessonVideo(2);const[t,h,s]=LESSON[i],last=i==LESSON.length-1,secret=i>=2&&!S.open[i];
+const nav=`<div class="row">${i==0?btn('🔊 أعيدي الاستماع',playVO,''):listen()}${i==1?VID:''}${i&&i!=MID?btn('السابق',()=>lesson(i-1),''):''}${btn(last?'أنهيت الشرح':'التالي',()=>last?done():i+1==MID?ask():lesson(i+1))}</div>`;
+if(secret){show(t,`<div>الشرح ${i+1} من ${LESSON.length}</div><div class="board"><div>🎁 هدية من أديم: سر جديد!</div>${btn('افتحي الهدية',()=>{S.open[i]=1;FX.win();lesson(i)},'gift')}</div>`,`${S.name?'يا '+S.name+'، ':''}عندي لك هدية. اضغطي على الصندوق لتعرفي السر.`);return}
+show(t,`<div>الشرح ${i+1} من ${LESSON.length}</div><div class="board chalk">${h}</div>${nav}`,i==0?'':s);chalk();if(i==0)setTimeout(playVO,300)}
+
+function ask(){show('أديم تسألك في منتصف الشرح',`<div class="card">كيف تجدين فهمك حتى الآن يا ${S.name}؟ اختاري وجهاً، وأديم تجهز لك شيئاً مناسباً.</div><div class="row">${[['😊','أنا فاهمة! كمّلي الشرح ثم نتحدّى الذكاء الاصطناعي 🤖','نكمل الشرح ▶️',()=>lesson(MID)],['😐','أحس بالملل! أبغى أغنية ولعبة','أغنية ولعبة الضفدع 🐸',()=>clip()],['😕','الدرس صعب! أبغى مصنع الحلوى السحري 🍬','مصنع الحلوى السحري 🍬',()=>factory(0)]].map(f=>btn(`<span>${f[0]}</span>${f[1]}`,()=>{S.path=f[2];record(f[0]);f[3]()},'face')).join('')}</div>`,`يا ${S.name}، كيف تجدين فهمك حتى الآن؟ اضغطي على الوجه المناسب. الضاحك لنكمل الشرح، والمحايد لأغنية ولعبة، والحزين لمصنع الحلوى السحري.`)}
+function clip(){show('🎵 أغنية جدول 9',`<div class="card"><video id="sv" controls playsinline preload="metadata" poster="song-poster.jpg" src="song-clip.mp4" onplay="try{speechSynthesis.cancel()}catch(e){}" style="width:100%;border-radius:12px"></video></div><small>بعد الأغنية نلعب لعبة الضفدع.</small><div class="row">${btn('🐸 العبي لعبة الضفدع',()=>frog(0))}</div>`,'');const sv=document.getElementById('sv');sv.onended=()=>frog(0);sv.play&&sv.play().catch(()=>{})}
+/* لعبة الضفدع */
+function frog(k){const ans=9*(k+1),o=shuffle([ans,ans+9,ans-1]);let first=true;
+show('🐸 الضفدع ريما والأوراق السحرية',`<div class="card">ساعدي ريما تقفز على أوراق النيلوفر وتصل الجزيرة 🏝️. اختاري الورقة الصحيحة!</div><div class="pads">${Array.from({length:10},(_,i)=>`<div class="pad ${i<k?'seen':''} ${i==k?'now':''}">${i<k?M(9*(i+1)):i==k?'🐸':'؟'}</div>`).join('')}</div><div class="board"><div class="big">${M(`9 × ${k+1}`)} = ؟</div></div><div class="row">${o.map(v=>`<button class="opt big">${M(v)}</button>`).join('')}</div><div id="fb"></div><div class="row" id="nx"></div>`,`اقفزي إلى الورقة التالية. تسعة في ${W[k+1]}؟`);
+$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const fb=document.getElementById('fb');if(+b.textContent===ans){FX.good();if(first)S.stars++;$.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');fb.innerHTML='<div class="card">🐸 قفزة ممتازة!</div>';setTimeout(()=>k<9?frog(k+1):frogEnd(),700)}else{first=false;FX.bad();b.classList.add('no');b.disabled=true;fb.innerHTML=`<div class="card">💦 بلوب! الورقة غرقت. تلميح: أضيفي 9 على ${M(ans-9)}</div>`}})}
+function frogEnd(){FX.win();S.stars++;show('🏝️ وصلت ريما الجزيرة!',`<div class="card"><div class="huge">🐸🏝️</div>أنتِ بطلة الضفدع يا ${S.name}! نجمة إضافية ⭐</div><div class="row">${btn('النهاية',done)}</div>`,'برافو يا '+S.name+'! وصلت ريما إلى الجزيرة بفضلك.')}
+/* مصنع الحلوى */
+const FT=[18,45,72],FW=['','تسعة','ثمانية عشر','سبعة وعشرون','ستة وثلاثون','خمسة وأربعون','أربعة وخمسون','ثلاثة وستون','اثنان وسبعون','واحد وثمانون','تسعون'];
+function factory(ci){const T=FT[ci];let n=0;
+show('🍬 مصنع الحلوى السحري',`<div class="card">كل صندوق فيه <b>9</b> حلوى. اضغطي على الصندوق لنضيف حلوى، وأديم تعدّ معك!</div><div class="card"><b>الطلب ${ci+1} من ${FT.length}:</b> أديم تريد <span class="big">${M(T)}</span> حلوى</div><div class="boxes" id="bx">لا صناديق بعد</div><div class="board" id="eq"><div class="big">${M('0')}</div></div><div id="mg"></div><div class="row">${btn('📦 أضيفي صندوقاً',add,'main')}${btn('أفرغي',()=>{n=0;draw()},'')}</div><div id="fb"></div><div class="row" id="nx"></div>`,'مرحباً بك في مصنع الحلوى. كل صندوق فيه تسع حلوى. اضغطي على الصندوق لنضيف. أديم تريد '+(FW[T/9])+' حلوى.');
+function draw(){document.getElementById('bx').innerHTML=n?Array.from({length:n},()=>'<span class="bxi">📦</span>').join(''):'لا صناديق بعد';document.getElementById('eq').innerHTML=`<div class="big">${M(n?Array.from({length:n},()=>9).join(' + ')+' = '+9*n:'0')}</div>`;document.getElementById('mg').innerHTML=n>1?`<div class="card">✨ سحر التسعات: ${M(String(9*n).split('').join(' + ')+' = 9')}</div>`:'';document.getElementById('fb').innerHTML=''}
+function add(){if(n>=10)return;n++;FX.pop();draw();speak(FW[n]);if(9*n===T){FX.win();S.stars++;document.getElementById('fb').innerHTML=`<div class="card">🎉 ممتاز! جهّزتِ ${M(T)} حلوى بالضبط</div>`;document.getElementById('nx').innerHTML=ci<FT.length-1?btn('الطلب التالي',()=>factory(ci+1)):btn('النهاية',done)+btn('أكمل الشرح ▶️',()=>lesson(MID),'')}else if(9*n>T){FX.bad();document.getElementById('fb').innerHTML='<div class="card">😮 زادت الحلوى! اضغطي "أفرغي" وحاولي مرة ثانية</div>'}}}
+/* المسابقة ضد الذكاء الاصطناعي */
+const CQ=[3,6,4,8,7,9];
+function contestIntro(){show('🤖 مسابقة: '+S.name+' ضد الذكاء الاصطناعي',`<div class="card"><div class="huge">⚔️</div>6 أسئلة سريعة. من يجيب صحيحاً أولاً يأخذ النقطة. هل أنتِ مستعدة؟</div><div class="row">${btn('هيا نتحدّاه!',()=>contest(0,0,0))}</div>`,'مسابقة كبيرة! '+S.name+' ضد الذكاء الاصطناعي. من يجيب صحيحاً أولاً يأخذ النقطة. هيا!')}
+function contest(r,me,ai){if(r>=CQ.length)return contestEnd(me,ai);const n=CQ[r],ans=9*n,o=shuffle([ans,ans+9,ans-1]);let over=false;
+show('🤖 المسابقة',`<div class="row"><div class="card">👧 ${S.name}: ${M(me)}</div><div class="card">🤖 الذكاء الاصطناعي: ${M(ai)}</div></div><div>السؤال ${r+1} من ${CQ.length}</div><div class="board"><div class="huge">${M(`9 × ${n} = ؟`)}</div></div><div class="row">${o.map(v=>`<button class="opt big">${M(v)}</button>`).join('')}</div><div id="fb">🤖 الذكاء الاصطناعي يفكّر...</div><div class="row" id="nx"></div>`,`السؤال ${r+1}. تسعة في ${W[n]}؟`);
+const lock=()=>$.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+const next=()=>{document.getElementById('nx').innerHTML=btn(r<CQ.length-1?'السؤال التالي':'النتيجة',()=>contest(r+1,me,ai))};
+AIT=setTimeout(()=>{if(over)return;if(Math.random()<.7){over=true;ai++;lock();FX.bad();document.getElementById('fb').innerHTML=`<div class="card">🤖 أجاب أولاً: ${M(ans)}. النقطة له!</div>`;next();document.querySelectorAll('.opt').forEach(x=>{if(+x.textContent===ans)x.classList.add('ok')});document.querySelector('.row .card:last-child').innerHTML=`🤖 الذكاء الاصطناعي: ${M(ai)}`}else{document.getElementById('fb').innerHTML='<div class="card">🤖❌ الذكاء الاصطناعي أخطأ! الفرصة لك</div>'}},window.__aims??(4000+Math.random()*3000));
+$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;if(+b.textContent===ans){over=true;clearTimeout(AIT);me++;S.stars++;lock();b.classList.add('ok');FX.good();document.getElementById('fb').innerHTML='<div class="card">🌟 أنتِ الأسرع! النقطة لك</div>';document.querySelector('.row .card').innerHTML=`👧 ${S.name}: ${M(me)}`;next()}else{b.classList.add('no');b.disabled=true;FX.bad()}})}
+function contestEnd(me,ai){const w=me>ai;if(w){FX.win();S.stars+=2}show(w?'🏆 فزتِ على الذكاء الاصطناعي!':me==ai?'🤝 تعادل!':'🤖 الذكاء الاصطناعي فاز هذه المرة',`<div class="card"><div class="huge">${w?'🏆':me==ai?'🤝':'💪'}</div>${S.name}: ${M(me)} — الذكاء الاصطناعي: ${M(ai)}<br>${w?'أنتِ أذكى! نجمتان إضافيتان ⭐⭐':'حاولي مرة ثانية وستفوزين!'}</div><div class="row">${btn('النهاية',done)}${w?'':btn('جولة جديدة',()=>contest(0,0,0),'')}</div>`,w?'مبروك يا '+S.name+'! فزتِ على الذكاء الاصطناعي.':'محاولة جميلة يا '+S.name+'. جربي مرة ثانية.')}
+/* القصص */
+const STORIES=[
+{who:'نورة',t:'نورة وسلال التمر',box:'🧺',unit:'تمرة',txt:['نورة تحب جدتها كثيراً. وفي بستان النخل وجدت سلة فيها 9 تمرات.','نادتها جدتها: يا نورة، خذي سلة ثانية! فصار عندها سلتان.','ثم جاء الجيران بسلة ثالثة هدية.','وفي المساء امتلأ الفناء بخمس سلال، والجميع ينتظر نورة لتعدّ التمر.'],end:'وزعت نورة التمر على الجيران وهي فرحانة 🎉'},
+{who:'ميمي',t:'القطة ميمي والأسماك',box:'🪣',unit:'سمكة',txt:['ميمي القطة الجائعة وجدت دلواً فيه 9 أسماك صغيرة.','مرّ صياد طيب وأعطاها دلواً ثانياً.','ثم أهداها صديقها القط ريان دلواً ثالثاً.','وفي الليل صار عندها خمسة دلاء، فدعت قطط الحارة كلها إلى عشاء كبير.'],end:'تقاسمت ميمي السمك مع أصدقائها وناموا شباعى 🐱'},
+{who:'ريم',t:'ريم رائدة الفضاء',box:'🚀',unit:'نجمة',txt:['ريم رائدة فضاء، وصلت إلى كوكب فيه صاروخ صغير محمّل بـ 9 نجمات.','هبط صاروخ ثانٍ بنفس الحمولة.','ثم وصل صاروخ ثالث من محطة الفضاء.','وفي النهاية اصطفت خمسة صواريخ على سطح القمر.'],end:'صنعت ريم من النجوم عقداً ضخماً أنار الكوكب كله 🌟'}];
+const KS=[1,2,3,5];
+function storyPlay(si,ch,miss,fromLesson){const st=STORIES[si],k=KS[ch],ans=9*k,opts=shuffle([ans,ans+9,ans-1]);
+FX.page();show('📖 '+st.t,`<div>الفصل ${ch+1} من 4</div><div class="card"><div class="huge">${st.box.repeat(k)}</div><p>${st.txt[ch]}</p></div><div class="card"><b>كم ${st.unit} عند ${st.who} الآن؟</b><div class="row">${opts.map(o=>`<button class="opt big">${M(o)}</button>`).join('')}</div><div id="fb"></div><div class="row" id="nx"></div></div>`,st.txt[ch]+' كم '+st.unit+' عند '+st.who+' الآن؟');
+let first=true;$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const fb=document.getElementById('fb');if(+b.textContent===ans){FX.good();praise();b.classList.add('ok');$.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(first)S.stars++;fb.innerHTML=`<div class="card">🔓 صحيح! انفتح الفصل التالي</div>`;const nxt=ch<3?btn('الفصل التالي',()=>storyPlay(si,ch+1,miss,fromLesson)):btn('النهاية',()=>storyEnd(si,miss,fromLesson));document.getElementById('nx').innerHTML=nxt}else{first=false;miss++;FX.bad();b.classList.add('no');b.disabled=true;fb.innerHTML=`<div class="card">🔒 الباب لم ينفتح. تلميح: كل ${st.box} فيها 9، فكم ${k==1?'سلة':'مرة'}؟ حاولي مرة ثانية</div>`}})}
+function storyEnd(si,miss,fromLesson){const st=STORIES[si];FX.win();show(miss?'النهاية الجميلة 🎀':'النهاية الذهبية 🏆',`<div class="card"><div class="huge">${st.box.repeat(5)}</div><p>${st.end}</p></div><div class="row">${fromLesson?btn('نكمل الشرح',()=>lesson(MID)):btn('مكتبة القصص',library)}</div>`,st.end)}
+
+/* حيلة الأصابع واللعب */
+function fingers(){show('🖐️ حيلة الأصابع',`<div class="card">افتحي أصابعك العشرة. اضغطي على رقم، فينثني الإصبع الذي ترتيبه بنفس الرقم من اليسار.</div><div class="hand">${Array.from({length:10},(_,i)=>`<button data-n="${i+1}" aria-label="الإصبع ${i+1}">${i+1}</button>`).join('')}</div><div class="board" id="res">اختاري إصبعاً</div><div class="row">${listen()}${btn('جاهزة ✋',()=>game(SIMPLE,'لعبة خفيفة 🎈'))}</div>`,'هذه حيلة الأصابع. اضغطي على رقم، فينثني الإصبع. الأصابع على يسار المثني هي العشرات، والأصابع على يمينه هي الآحاد.');
+$.querySelectorAll('.hand button').forEach(b=>b.onclick=()=>{FX.bend();const n=+b.dataset.n;$.querySelectorAll('.hand button').forEach(x=>x.classList.toggle('down',x===b));document.getElementById('res').innerHTML=`<div class="big">${M(`9 × ${n}`)}</div><div>الأصابع يسار المثني (العشرات): ${M(n-1)}</div><div>الأصابع يمين المثني (الآحاد): ${M(10-n)}</div><div class="big">الناتج ${M(9*n)}</div>`})}
+const SIMPLE=[[1,[9,10,8],'مجموعة واحدة فيها 9'],[2,[19,18,11],'اثني الإصبع الثاني وعدّي على الجهتين'],[4,[36,32,45],'اثني الإصبع الرابع وعدّي على الجهتين']];
+function game(Q,name,i=0){const[n,opts,hint]=Q[i],ans=9*n;let first=true;show(name,`<div>السؤال ${i+1} من ${Q.length}</div><div class="board"><div class="huge">${M(`9 × ${n} = ؟`)}</div></div><div class="row">${opts.map(o=>`<button class="opt big">${M(o)}</button>`).join('')}</div><div id="fb"></div><div class="row" id="nx"></div>`,`السؤال ${i+1}. كم يساوي تسعة في ${W[n]}؟`);
+$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const fb=document.getElementById('fb');if(+b.textContent===ans){FX.good();praise();b.classList.add('ok');$.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(first)S.stars++;fb.innerHTML='<div class="card">🌟 أحسنتِ! إجابة صحيحة</div>';document.getElementById('nx').innerHTML=btn(i<Q.length-1?'التالي':'نكمل الشرح',()=>i<Q.length-1?game(Q,name,i+1):lesson(MID))}else{first=false;FX.bad();b.classList.add('no');b.disabled=true;fb.innerHTML=`<div class="card">💡 تلميح: ${hint}. حاولي مرة ثانية</div>`}})}
+
+/* التمرات الساقطة */
+const FALL=[3,4,6,7,8];
+function fall(r){const n=FALL[r],ans=9*n,o=shuffle([ans,ans+9,ans-9,ans+1]);
+show('🌴 التمرات الساقطة',`<div>الجولة ${r+1} من ${FALL.length}</div><div class="card big">اضغطي على ناتج ${M(`9 × ${n}`)} قبل أن يسقط!</div><div class="arena">${o.map((v,i)=>`<button class="fi" data-v="${v}" ${v==ans?'data-ok="1"':''} style="left:${3+i*24}%;animation-duration:${6+i%2}s;animation-delay:${i*.8}s">${M(v)}</button>`).join('')}</div><div id="fb"></div><div class="row" id="nx"></div>`,`الجولة ${r+1}. اضغطي على ناتج تسعة في ${W[n]} قبل أن يسقط.`);
+const done=()=>{};
+$.querySelectorAll('.fi').forEach(b=>{b.onclick=()=>{if(b.dataset.ok){FX.good();praise();S.stars++;$.querySelectorAll('.fi').forEach(x=>x.remove());if(r<FALL.length-1)setTimeout(()=>fall(r+1),500);else{S.stars++;document.getElementById('fb').innerHTML='<div class="card">🏆 أنهيتِ كل الجولات! نجمة إضافية</div>';document.getElementById('nx').innerHTML=btn('نكمل الشرح',()=>lesson(MID))}}else{FX.bad();b.classList.add('gone');b.disabled=true}};
+if(b.dataset.ok)b.addEventListener('animationend',()=>{if(!b.isConnected)return;FX.bad();document.getElementById('fb').innerHTML=`<div class="card">💡 تلميح: 9 × ${n} = ${M(ans)}، جربي مرة ثانية</div>`;document.getElementById('nx').innerHTML=btn('أعيدي الجولة',()=>fall(r))})})}
+
+/* النهاية */
+function done(){FX.win();const goal=title();show('🎉 رائع، أكملتِ الدرس!',`<div class="card"><div class="huge">🏅</div>أحسنتِ يا ${S.name||'صديقتي'}! لقبك: <b>${goal}</b><br>نجومك: ${M(S.stars)} ⭐</div><div class="card"><b>خريطة تقدمك</b><p>✅ شرح أديم (1 و2)<br>⬇️<br>✅ اخترتِ وجهك: ${S.path}<br>⬇️<br>✅ أكملتِ الشرح (3 و4)</p></div><div class="row">${btn('📚 مكتبة القصص',library,'')}${btn('من البداية',start,'')}</div>`,`ما شاء الله يا ${S.name||'صديقتي'}! أنهيتِ درس جدول تسعة، ولقبك ${goal.replace(/[^؀-ۿ ]/g,'')}.`)}
+
+/* المكتبة والباركود */
+function library(){show('📚 مكتبة القصص',`<div class="card">اختاري قصة، وكل قصة تفتح أبوابها بالإجابات الصحيحة.</div>${STORIES.map((s,i)=>`<div class="row">${btn(`${s.box} ${s.t}`,()=>storyPlay(i,0,0,false),'')}</div>`).join('')}<div class="row">${btn('الصفحة الرئيسية',start,'')}</div>`,'')}
+
+/* تقرير المعلمة */
+function showRp(){const b=document.getElementById('rpbox');if(b&&CAN&&!b.firstChild)b.innerHTML=btn('📋 تقرير المعلمة',()=>report(),'')}
+async function record(f){const k={'😊':'a','😐':'b','😕':'c'}[f];
+if(DB&&UID){try{const ref=DB.doc('choices/'+UID);const sn=await ref.get();const d=sn.exists?{...sn.data()}:{a:0,b:0,c:0};d[k]=(+d[k]||0)+1;d.n=S.name||'-';d.t=Date.now();d.last=f;await ref.set(d);return}catch(e){}}
+if(CAN)save({n:S.name||'-',f,t:Date.now()})}
+async function rows(){if(DB&&CAN){try{const q=await DB.collection('choices').get();return{src:'db',r:q.docs.map(d=>({id:d.id,...d.data()}))}}catch(e){}}
+const l=load(),m={};l.forEach(x=>{const o=m[x.n]||(m[x.n]={id:x.n,n:x.n,a:0,b:0,c:0,t:0});o[{'😊':'a','😐':'b','😕':'c'}[x.f]]++;o.t=Math.max(o.t,x.t)});return{src:'local',r:Object.values(m)}}
+async function wipe(r){try{localStorage.removeItem(KEY)}catch(e){}if(DB&&CAN){for(const x of r){try{await DB.doc('choices/'+x.id).delete()}catch(e){}}}}
+async function report(ask){show('📋 تقرير المعلمة','<div class="card">جارٍ تحميل التقرير...</div>','');const{src,r}=await rows();const t={a:0,b:0,c:0};r.forEach(x=>{t.a+=+x.a||0;t.b+=+x.b||0;t.c+=+x.c||0});
+show('📋 تقرير المعلمة',`<div class="card">عدد الطالبات: ${M(r.length)} · عدد الاختيارات: ${M(t.a+t.b+t.c)}</div><div class="row">${[['😊',t.a],['😐',t.b],['😕',t.c]].map(f=>`<div class="card"><div class="huge">${f[0]}</div>${M(f[1])}</div>`).join('')}</div><div class="card">${r.length?r.sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,30).map(x=>`${esc(x.n)}: 😊${+x.a||0} 😐${+x.b||0} 😕${+x.c||0}`).join('<br>'):'لا توجد اختيارات بعد.'}${t.c?'<p>💡 هناك اختيارات 😕: تابعي الطالبات اللواتي اخترن الوجه الحزين.</p>':''}</div><small>${src=='db'?'التقرير يجمع اختيارات كل الطالبات اللواتي فتحن الدرس وهنّ مسجّلات الدخول.':'التقرير من هذا الجهاز فقط.'}</small><div class="row">${ask?btn('نعم، صفّري التقرير',async()=>{await wipe(r);report()},'no')+btn('إلغاء',()=>report(),''):btn('تصفير التقرير',()=>report(true),'')}${btn('رجوع',start,'')}</div>`,'')}
+
+function welcome(){const g='أهلاً بكِ يا '+S.name+'! أنا أديم، صديقك الذكي. اليوم نتعلم جدول تسعة، ثم نلعب معاً ونتحدى الذكاء الاصطناعي. هيا نبدأ!';show('أهلاً بكِ يا '+S.name+' 👋',`<div class="card"><div class="huge">🦉</div>أنا أديم، صديقك الذكي.<br>سنتعلم اليوم جدول 9، ثم نلعب ونتحدى الذكاء الاصطناعي 🤖<br><small>سيبدأ الشرح تلقائياً...</small></div><div class="row">${btn('ابدأ الشرح الآن ▶️',()=>lessonVideo(1))}</div>`,'');const tk=S.tk;Promise.race([speak(g),new Promise(r=>setTimeout(r,9000))]).then(()=>{if(tk===S.tk)lessonVideo(1)})}
+/* البداية */
+function start(){S.open={};S.stars=0;S.path='';show('درس اليوم: جدول الضرب 9',`<div class="board"><div class="big">أهلاً بكِ يا ${S.name}! أنا أديم 👋</div><div>سأشرح لك جدول 9، وفي منتصف الشرح أسألك عن فهمك.</div><div>ما اسمك؟</div><div><input id="nm" value="${S.name}" placeholder="اكتبي اسمك" autocomplete="off"></div><div>واختاري رفيقتك في القصة:</div><div class="row">${STORIES.map((s,i)=>`<button class="comp" aria-pressed="${i==S.comp}" data-i="${i}">${s.box} ${s.who}</button>`).join('')}</div></div><div class="row">${btn('ابدأ مع أديم',()=>{S.name=document.getElementById('nm').value.trim();S.on=true;FX.win();welcome()})}</div><div class="row">${btn('📚 مكتبة القصص',()=>{S.on=true;library()},'')}<span id="rpbox"></span></div>`,'');
+$.querySelectorAll('.comp').forEach(b=>b.onclick=()=>{S.comp=+b.dataset.i;FX.pop();$.querySelectorAll('.comp').forEach(x=>x.setAttribute('aria-pressed',x===b))});showRp()}
+try{speechSynthesis.getVoices()}catch(e){}
+window.addEventListener('hashchange',()=>location.hash==='#stories'?(S.on=true,library()):start());
+location.hash==='#stories'?(S.on=true,library()):start();
+</script>
